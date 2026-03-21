@@ -1,0 +1,59 @@
+# map-to-curve
+
+Code accompanying the paper **"On the Security of Constraint-Friendly Map-to-Curve Relations"**.
+
+## Reproducing Paper Results
+
+Use the root Makefile to reproduce the code-backed results:
+
+```bash
+# show available targets
+make help
+
+# run the Sage attack demos and checks
+make sage-attack
+
+# run the Go correctness suite
+make go-test
+
+# reproduce constraint-count logs for the paper tables
+make constraints
+
+# reproduce full prove/verify benchmark logs
+make pipeline
+
+# run everything
+make repro
+```
+
+Outputs are written under `artifacts/logs/`. The `Makefile` also sets a local
+`GOCACHE` under `artifacts/.gocache` so runs do not depend on a writable global
+Go cache.
+
+## Structure
+
+```
+sage/                   SageMath reference implementations and attack scripts
+go/                     gnark ZK circuits and benchmarks
+├── x-increment/        x-increment (GMMZ) circuits, tests, pipeline benchmarks
+├── y-increment/        y-increment circuits, tests, pipeline benchmarks
+└── internal/           helpers (cube roots, Cardano solver, Fp2 arithmetic)
+```
+
+See `sage/README.md` and `go/README.md` for details.
+
+## Dependencies
+
+- SageMath 10+
+- Go 1.25+, [gnark](https://github.com/consensys/gnark), [gnark-crypto](https://github.com/consensys/gnark-crypto), [fp2-cbrt](https://github.com/yelhousni/fp2-cbrt)
+
+Install commands:
+
+```bash
+# macOS (Homebrew)
+brew install go sagemath
+
+# Ubuntu / Debian
+sudo apt-get update
+sudo apt-get install -y golang sagemath
+```
