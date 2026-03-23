@@ -1,0 +1,3 @@
+[submodule "noir/jasleen-map-to-curve-gmmz"]
+	path = noir/jasleen-map-to-curve-gmmz
+	url = git@github.com:yelhousni/map-to-curve-gmmz.git

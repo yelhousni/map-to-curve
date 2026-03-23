@@ -33,19 +33,22 @@ Go cache.
 ## Structure
 
 ```
-sage/                   SageMath reference implementations and attack scripts
-go/                     gnark ZK circuits and benchmarks
-├── x-increment/        x-increment (GMMZ) circuits, tests, pipeline benchmarks
-├── y-increment/        y-increment circuits, tests, pipeline benchmarks
-└── internal/           helpers (cube roots, Cardano solver, Fp2 arithmetic)
+sage/                         SageMath reference implementations and attack scripts
+go/                           gnark ZK circuits and benchmarks
+├── x-increment/              x-increment (GMMZ) circuits, tests, pipeline benchmarks
+├── y-increment/              y-increment circuits, tests, pipeline benchmarks
+└── internal/                 helpers (cube roots, Cardano solver, Fp2 arithmetic)
+noir/                         Noir circuit attack tests against existing implementations
+└── jasleen-map-to-curve-gmmz/  authors' implementation and our attacks (submodule)
 ```
 
-See `sage/README.md` and `go/README.md` for details.
+See `sage/README.md`, `go/README.md`, and `noir/README.md` for details.
 
 ## Dependencies
 
 - SageMath 10+
 - Go 1.25+, [gnark](https://github.com/consensys/gnark), [gnark-crypto](https://github.com/consensys/gnark-crypto), [fp2-cbrt](https://github.com/yelhousni/fp2-cbrt)
+- Nargo (optional, for Noir attack tests) — see [installation](https://noir-lang.org/docs/getting_started/installation)
 
 Install commands:
 
