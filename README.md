@@ -1,6 +1,6 @@
 # map-to-curve
 
-Code accompanying the paper **"On the Security of Constraint-Friendly Map-to-Curve Relations"**.
+Code accompanying the paper **"On the Security of Constraint-Friendly Map-to-Curve Relations"** by Youssef El Housni and Benedikt Bünz.
 
 ## Reproducing Paper Results
 
@@ -48,7 +48,7 @@ See `sage/README.md`, `go/README.md`, and `noir/README.md` for details.
 
 - SageMath 10+
 - Go 1.25+, [gnark](https://github.com/consensys/gnark), [gnark-crypto](https://github.com/consensys/gnark-crypto), [fp2-cbrt](https://github.com/yelhousni/fp2-cbrt)
-- Nargo (optional, for Noir attack tests) — see [installation](https://noir-lang.org/docs/getting_started/installation)
+- Nargo (optional, for Noir attack tests) — see [installation](https://noir-lang.org/docs/getting_started/quick_start).
 
 Install commands:
 
