@@ -1,7 +1,5 @@
 # Map-to-Curve ZK Circuits
 
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Go Report Card](https://goreportcard.com/badge/github.com/yelhousni/map-to-curve)](https://goreportcard.com/report/github.com/yelhousni/map-to-curve) [![Go Reference](https://pkg.go.dev/badge/github.com/yelhousni/map-to-curve.svg)](https://pkg.go.dev/github.com/yelhousni/map-to-curve)
-
 gnark circuits for two hash-to-curve map constructions: **x-increment** and **y-increment**. Each construction is benchmarked across multiple elliptic curves in both native and emulated arithmetic modes, using Groth16 and PLONK (KZG) backends.
 
 ## Structure
