@@ -6,9 +6,9 @@ Reference implementations and attack scripts for the x-increment and y-increment
 
 | File | Description |
 |------|-------------|
-| `bn254_forgery.sage` | End-to-end BLS signature forgery on BN254 |
+| `bn254_forgery.sage` | BN linear-combination attack demos: Ethereum BN254 relation-only at `M=2^120`, Beuchat/TEPLA BN254B complete forgery at `M=2^120`, and Ethereum BN254 complete forgery at `M=2^124` |
 | `bn_poly_attack.sage` | Polynomial short vector via CM theory (BN family) |
-| `pairing_bn.sage` | Pairing helpers used by the forgery |
+| `pairing_bn.sage` | BN pairing helpers used by the complete forgery checks |
 
 ## Constructions
 
@@ -24,7 +24,7 @@ Reference implementations and attack scripts for the x-increment and y-increment
 ## Running
 
 ```bash
-sage bn254_forgery.sage      # forgery demo
+sage bn254_forgery.sage      # BN linear-combination attack demos
 sage y_increment_p256.sage   # y-increment correctness on P-256
 ```
 

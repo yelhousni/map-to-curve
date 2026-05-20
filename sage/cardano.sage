@@ -18,8 +18,7 @@
 #   Delta square       (0 or 3 roots):   D, u in Fq
 #     w = -c/2+D not a cube in Fq  =>  0 roots
 #     w a cube in Fq               =>  r0 from Cardano, r1,2 from Vieta
-#       -3r0^2-4a non-square       =>  1 root (r0 only)
-#       -3r0^2-4a square           =>  3 roots
+#       -3r0^2-4a is then square   =>  3 roots
 #
 # For the one-root case, w = -c/2+D ∈ Fq2\Fq is always a cubic residue in Fq2.
 # Proof: w^{(q^2-1)/3} = N(w)^{(q-1)/3} = (-a^3/27)^{(q-1)/3} = (-1)^{(q-1)/3}.
@@ -98,7 +97,7 @@ def cardano_roots(a, c, Fq):
     # x^2 + r0*x + (r0^2+a) = 0,  discriminant = -3*r0^2 - 4*a
     inner = -3*r0^2 - 4*a
     if not inner.is_square():
-        return [r0]                 # Delta square but Vieta discriminant is not
+        raise AssertionError("Delta square and w cube should give three roots")
     sq = inner.sqrt()
     r1 = (-r0 + sq) / 2
     r2 = (-r0 - sq) / 2

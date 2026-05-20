@@ -13,10 +13,10 @@
 #   b_E(u) = 6u^2 + 4u + 1   (= f(u))
 # satisfying a_E^2 - a_E*b_E + b_E^2 = q (Eisenstein norm).
 #
-# Unit map (a, b) -> (a, b - a) shifts b/a from -omega^2 to omega,
-# giving the attack short vector:
+# Multiplying by a unit gives the attack short vector:
 #   a(u) = 6u^2 + 2u + 1
 #   b(u) = 2u                (= b_E - a_E)
+# satisfying the paper's norm equation a(u)^2 + a(u)*b(u) + b(u)^2 = q(u).
 
 print("=" * 60)
 print("BN polynomial short vector — CM derivation")
@@ -63,6 +63,7 @@ print(f"Short vector (unit map (a_E, b_E) -> (a_E, b_E - a_E)):")
 print(f"  a(u) = {a_poly}")
 print(f"  b(u) = {b_poly}")
 print(f"  a(u) - b(u) = t(u)? {a_poly - b_poly == t_poly}")
+print(f"  a(u)^2 + a(u)*b(u) + b(u)^2 = q? {a_poly^2 + a_poly*b_poly + b_poly^2 == q_poly}")
 print()
 
 # ── Omega polynomial: b/a mod q in Q[u]/(q(u)) ───────────────────────────────
@@ -109,6 +110,7 @@ a0 = Integer(a_poly(u0))
 b0 = Integer(b_poly(u0))
 
 omega_val = Integer(omega_poly(u0)) % q0
+omega_attack = Fq(omega_val)
 
 print(f"u0        = {hex(int(u0))}")
 print(f"q0 prime  : {is_prime(q0)}")
@@ -127,17 +129,24 @@ print(f"|b| <= sqrt(q): {abs(b0) <= sqrt_q}")
 print()
 
 print(f"omega(u0) mod q = {hex(omega_val)}")
-print(f"is primitive cube root: {Fq(omega_val)^3 == 1 and Fq(omega_val) != 1}")
+print(f"is primitive cube root: {omega_attack^3 == 1 and omega_attack != 1}")
 print(f"matches reference omega: {omega_val == int(omega_ref) or omega_val == int(omega_ref^2)}")
 print()
 
-# Lattice check: b(u0) mod q0 = omega * a(u0)
+# Lattice check: b(u0) mod q0 = omega(u0) * a(u0)
 Fq_a = Fq(a0)
 Fq_b = Fq(b0)   # Sage reduces negative integers mod q automatically
-is_omega  = (Fq_b == omega_ref   * Fq_a)
-is_omega2 = (Fq_b == omega_ref^2 * Fq_a)
-print(f"b(u0) = omega  * a(u0) mod q: {is_omega}")
-print(f"b(u0) = omega^2* a(u0) mod q: {is_omega2}")
+is_omega = (Fq_b == omega_attack * Fq_a)
+print(f"b(u0) = omega(u0) * a(u0) mod q: {is_omega}")
+print()
+
+v1 = (a0, b0)
+v2 = (a0 + b0, -a0)
+print("Independent short basis used by the linear-combination search:")
+print(f"  v1 = (a(u0), b(u0))       = ({hex(int(v1[0]))}, {hex(int(v1[1]))})")
+print(f"  v2 = (a(u0)+b(u0), -a(u0)) = ({hex(int(v2[0]))}, -{hex(int(abs(v2[1])))})")
+print(f"  v1 in L: {Fq(v1[1]) == omega_attack * Fq(v1[0])}")
+print(f"  v2 in L: {Fq(v2[1]) == omega_attack * Fq(v2[0])}")
 print()
 
 print("Proposition 1 (BN short vector):")
@@ -145,3 +154,4 @@ print(f"  a(u) = 6u^2 + 2u + 1")
 print(f"  b(u) = 2u")
 print(f"  omega(u) = {omega_poly}")
 print(f"  omega(u)*a(u) - b(u) = ({quo})*q(u)  [exact integer identity]")
+print(f"  a(u)^2 + a(u)*b(u) + b(u)^2 = q(u)  [exact integer identity]")

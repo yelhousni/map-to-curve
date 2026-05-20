@@ -29,7 +29,7 @@ repro: sage-attack go-test constraints pipeline
 
 sage-attack: sage-correctness | $(LOG_DIR)
 	cd $(SAGE_DIR) && $(SAGE) bn_poly_attack.sage | tee $(LOG_DIR)/sage-bn-poly-attack.log
-	cd $(SAGE_DIR) && $(SAGE) bn254_forgery.sage | tee $(LOG_DIR)/sage-bn254-forgery.log
+	cd $(SAGE_DIR) && $(SAGE) bn254_forgery.sage | tee $(LOG_DIR)/sage-bn-linear-combination.log
 
 sage-correctness: | $(LOG_DIR)
 	cd $(SAGE_DIR) && $(SAGE) cardano.sage | tee $(LOG_DIR)/sage-cardano.log

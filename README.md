@@ -10,7 +10,7 @@ Use the root Makefile to reproduce the code-backed results:
 # show available targets
 make help
 
-# run the Sage attack demos and checks
+# run the Sage attack demos and correctness checks
 make sage-attack
 
 # run the Go correctness suite
@@ -26,7 +26,10 @@ make pipeline
 make repro
 ```
 
-Outputs are written under `artifacts/logs/`. The `Makefile` also sets a local
+Outputs are written under `artifacts/logs/`. The Sage attack log includes the
+Ethereum BN254 `M=2^120` relation-only search, the Beuchat/TEPLA BN254B
+complete forgery at `M=2^120`, and the Ethereum BN254 complete forgery at
+`M=2^124`. The `Makefile` also sets a local
 `GOCACHE` under `artifacts/.gocache` so runs do not depend on a writable global
 Go cache.
 

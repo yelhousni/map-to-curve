@@ -125,7 +125,8 @@ func (z *E2) Cbrt(x *E2) *E2 {
 	return z.cbrtVerify(x)
 }
 
-// cbrtVerify checks z³ = x. For q ≡ 4 mod 9, cube roots in Fp2 are unique (no ζ-adjustment).
+// cbrtVerify checks z³ = x. Non-zero cubic residues have three roots because
+// Fp contains primitive cube roots of unity; this implementation returns one.
 func (z *E2) cbrtVerify(x *E2) *E2 {
 	var c E2
 	c.Square(z).Mul(&c, z)
