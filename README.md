@@ -1,6 +1,6 @@
 # map-to-curve
 
-Code accompanying the paper **"On the Security of Constraint-Friendly Map-to-Curve Relations"** by Youssef El Housni and Benedikt Bünz (https://eprint.iacr.org/2026/590).
+Code accompanying the Asiacrypt 2026 paper **"On the Security of Constraint-Friendly Map-to-Curve Relations"** by Youssef El Housni and Benedikt Bünz (https://eprint.iacr.org/2026/590).
 
 ## Reproducing Paper Results
 
